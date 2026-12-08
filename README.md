@@ -1,6 +1,6 @@
 # 433 MHz Voting System
 
-A classroom voting game. Students vote with 4-button 433 MHz key fobs, an ESP32-S3 hub receives the presses, and a 64×16 Bluetooth LED panel shows the scoreboard. Each round is green team vs red team; a tie is settled with a random minigame.
+A party voting game for our friend group. Everyone gets a 4-button 433 MHz key fob to vote with, an ESP32-S3 hub receives the presses, and a 64×16 Bluetooth LED panel shows the scoreboard. Each round is green team vs red team; a tie is settled with a random minigame.
 
 Everything is controlled with a "master" fob or over USB serial. There is no web interface yet (see [Roadmap](#roadmap)).
 
@@ -41,7 +41,7 @@ Open `src/Config.h` and set:
 
 | Setting | What to put there |
 |---|---|
-| `MASTER_FOB_ID` | The fob ID of the teacher's fob. Press any button on it and copy the `fob=` value from the serial monitor. |
+| `MASTER_FOB_ID` | The fob ID of whoever runs the game. Press any button on it and copy the `fob=` value from the serial monitor. |
 | `LED_NAME` / `LED_ADDRESS` | Your panel's Bluetooth name or address. The hub connects to whichever matches first. Write the address in lowercase. |
 
 ### 3. Connect the board
@@ -88,11 +88,11 @@ Once connected, the panel shows the "ready" screen. Press a button on any fob an
 |---|---|---|
 | Master fob | **C** | Start a round (only from the ready screen or after a result) |
 | Master fob | **D** | Reset to the ready screen, at any time |
-| Students | **A** | Vote green |
-| Students | **B** | Vote red |
+| Players | **A** | Vote green |
+| Players | **B** | Vote red |
 
 1. **Get ready:** after the master presses C, the panel counts down for 5 seconds.
-2. **Voting (30 seconds):** the panel shows the live green and red counts and the seconds left. Students can switch teams by pressing the other button; only their latest choice counts. Up to 20 fobs can join a round.
+2. **Voting (30 seconds):** the panel shows the live green and red counts and the seconds left. Players can switch teams by pressing the other button; only their latest choice counts. Up to 20 fobs can join a round.
 3. **Result:**
    - **More green votes:** green wins. The panel plays a win animation and then shows the fob ID of one randomly selected green voter.
    - **More red votes:** red wins, and the panel shows a "loss" screen.
@@ -113,7 +113,7 @@ The team with the most points wins. If points are equal, a different minigame is
 
 ### Important: the round waits for the LED panel
 
-The countdown and every minigame step only start their timer once the panel has actually displayed that screen, so students never miss a GO or a code. The flip side: **if the panel isn't connected, a round stays stuck at "get ready".** Check with `led status`, and press master **D** (or type `banger reset`) to get back to the start.
+The countdown and every minigame step only start their timer once the panel has actually displayed that screen, so nobody misses a GO or a code. The flip side: **if the panel isn't connected, a round stays stuck at "get ready".** Check with `led status`, and press master **D** (or type `banger reset`) to get back to the start.
 
 ## Serial output
 
@@ -176,7 +176,7 @@ Type a command and press Enter. The monitor doesn't echo what you type, but the 
 
 ## Button mapping
 
-Measured on the classroom fobs:
+Measured on our fobs:
 
 | Button | Code |
 |---|---|
@@ -224,7 +224,7 @@ src/
 From the original plan, not built yet:
 
 - A/B/C/D multiple-choice questions (rounds are currently green vs red only)
-- Enrolling fobs to seat numbers and names, saved across reboots
+- Giving each fob a player name, saved across reboots
 - Runtime button calibration instead of a hardcoded table
-- WiFi hotspot with a teacher page and a projector page
+- WiFi hotspot with a control page for phones and a big-screen display page
 - CSV export of results

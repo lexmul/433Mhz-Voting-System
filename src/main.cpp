@@ -19,7 +19,7 @@ Debouncer debouncer;
 BangerRound banger;
 String serialBuffer;
 
-// Measured on the classroom fobs. Hardcoded until runtime calibration exists.
+// Measured on our fobs. Hardcoded until runtime calibration exists.
 constexpr uint8_t BUTTON_BITS[4] = {0x8, 0x4, 0x2, 0x1};  // A, B, C, D
 
 char bitsToLetter(uint8_t bits) {
